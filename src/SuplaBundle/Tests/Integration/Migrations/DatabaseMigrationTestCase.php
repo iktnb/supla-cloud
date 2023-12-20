@@ -15,7 +15,7 @@ abstract class DatabaseMigrationTestCase extends IntegrationTestCase {
         // remove procedures as they can't be imported via doctrine, see https://stackoverflow.com/a/20910558/878514
         $dump = preg_replace('#DELIMITER //.+?DELIMITER ;#s', '', $dump);
         $dump = preg_replace('#DELIMITER ;;.+?DELIMITER ;#s', '', $dump);
-        $this->getEntityManager()->getConnection()->exec($dump);
+        $this->getEntityManager()->getConnection()->executeStatement($dump);
     }
 
     protected function loadDumpV22() {

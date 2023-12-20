@@ -916,6 +916,7 @@ class ChannelControllerIntegrationTest extends IntegrationTestCase {
 
     public function testPreventingToOpenValveIfManuallyShutFromApiClient() {
         SuplaServerMock::mockResponse('GET-VALVE-VALUE', "VALUE:1,2\n");
+        self::ensureKernelShutdown();
         $client = self::createClient(
             ['debug' => false],
             ['HTTP_AUTHORIZATION' => 'Bearer ' . $this->peronsalToken->getToken(), 'HTTPS' => true]
@@ -929,6 +930,7 @@ class ChannelControllerIntegrationTest extends IntegrationTestCase {
 
     public function testPreventingToOpenValveIfFloodingFromApiClient() {
         SuplaServerMock::mockResponse('GET-VALVE-VALUE', "VALUE:1,1\n");
+        self::ensureKernelShutdown();
         $client = self::createClient(
             ['debug' => false],
             ['HTTP_AUTHORIZATION' => 'Bearer ' . $this->peronsalToken->getToken(), 'HTTPS' => true]
@@ -942,6 +944,7 @@ class ChannelControllerIntegrationTest extends IntegrationTestCase {
 
     public function testCanOpenValveIfNotManuallyShutFromApiClient() {
         SuplaServerMock::mockResponse('GET-VALVE-VALUE', "VALUE:1,0\n");
+        self::ensureKernelShutdown();
         $client = self::createClient(
             ['debug' => false],
             ['HTTP_AUTHORIZATION' => 'Bearer ' . $this->peronsalToken->getToken(), 'HTTPS' => true]
