@@ -187,6 +187,7 @@ abstract class IntegrationTestCase extends WebTestCase {
     }
 
     protected function createHttpsClient(bool $followRedirects = true, string $ipAddress = '1.2.3.4'): TestClient {
+        self::ensureKernelShutdown();
         $client = self::createClient(['debug' => false], [
             'HTTPS' => true,
             'HTTP_Accept' => 'application/json',
@@ -209,6 +210,7 @@ abstract class IntegrationTestCase extends WebTestCase {
     }
 
     protected function createInsulatedClient(array $options = [], array $server = []) {
+        self::ensureKernelShutdown();
         $client = self::createClient($options, $server);
         $client->insulate();
         return $client;

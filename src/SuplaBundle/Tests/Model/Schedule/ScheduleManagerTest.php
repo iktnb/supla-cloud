@@ -39,7 +39,7 @@ class ScheduleManagerTest extends TestCase {
     private $manager;
     private $scheduledExecutionsRepository;
 
-    public function setUp() {
+    public function setUp(): void {
         $this->doctrine = $this->createMock(ManagerRegistry::class);
         $this->scheduledExecutionsRepository = $this->createMock(EntityRepository::class);
         $this->doctrine->method('getRepository')->willReturn($this->scheduledExecutionsRepository);
